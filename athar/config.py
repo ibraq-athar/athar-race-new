@@ -37,16 +37,16 @@ CLASSIC_WINNERS = {"2026-10"}
 # (prize, branch, achievement, {employee number: first, father and family name}) — for the car (A) the whole team in prize order.
 # These names are shown on the public page, as management asked (Dec 2026).
 FINAL = {"2026-11": [
-    ("A", "JEDNRTHWLK", 3.418, {"2575": "Ahmed Mutlaq Alomayri", "7071": "Anas Abdulelah Hadi", "5165": "Abdulaziz Ahmed AlYami"}),
+    ("A", "JEDNRTHWLK", 3.418, {"2575": "Ahmed Mutlaq Alomayri", "7071": "Anas Abdulelah Hadi", "5165": "Abdulaziz Ahmed Al Yami"}),
     ("B", "NAKHELMALL", 2.502, {"2873": "Fawaz Faisal Almutairi"}),
-    ("B", "WATANIYAHB", 1.786, {"6557": "Mayah Fawaz AlDhafeeri"}),
+    ("B", "WATANIYAHB", 1.786, {"6557": "Mayah Fawaz Al Dhafeeri"}),
     ("B", "DMMMARINA", 1.384, {"5618": "Makkiyyah Hussain Alhakeem"}),
     ("B", "TOWNSQJED", 1.309, {"1610": "Sami Atiah Alsuhaymi"}),
     ("B", "KWT360MALL", 1.258, {"3318": "Mohamed Ahmed Elsayed"}),
     ("B", "KWTALDABOS", 1.215, {"2502": "Hassan Mohammed Awadalla"}),
     ("B", "RYDTWIQDIS", 1.176, {"2543": "Ibrahim Abdullah Alhadhariti"}),
     ("B", "MAKDNACNTR", 1.138, {"3087": "Eman Fayez AlQarni"}),
-    ("B", "ARARMALL", 1.126, {"5457": "Abdullah Muhaydi AlAnazi"}),
+    ("B", "ARARMALL", 1.126, {"5457": "Abdullah Muhaydi Al Anazi"}),
     ("C", "WADILABAN", 1.108, {"1656": "Ali Mohammed Asiri"}),
     ("C", "DEERFIELDS", 1.105, {"2056": "Mohamed Elsaywd Abouelnaga"}),
     ("C", "DEERFIELD2", 1.104, {"2781": "Eslam Mohamed Elsalamony"}),
@@ -54,7 +54,7 @@ FINAL = {"2026-11": [
     ("C", "AZIZIARYD", 1.069, {"5008": "Khalid Ali Salami"}),
     ("C", "JEDMUSADIA", 1.052, {"5636": "Mohammed Ahmed Alghamdi"}),
     ("C", "ARARMHMDIA", 1.018, {"7120": "Khaled Hamed Alenezi"}),
-    ("C", "MEDIMAMBUK", 1.012, {"5513": "Yasir Ghanem AlJohani"}),
+    ("C", "MEDIMAMBUK", 1.012, {"5513": "Yasir Ghanem Al Johani"}),
     ("C", "MAKADANPLZ", 1.001, {"5670": "Jana Muhassin Allahyani"}),
 ]}
 
