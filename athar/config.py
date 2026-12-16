@@ -37,7 +37,7 @@ CLASSIC_WINNERS = {"2026-10"}
 # (prize, branch, achievement, {employee number: full name}) — for the car (A) the whole team in prize order.
 # Full names are shown on the public page, as management asked (Dec 2026).
 FINAL = {"2026-11": [
-    ("A", "JEDNRTHWLK", 3.418, {"2575": "Ahmed Mutlaq Ahmed Alomayri", "7071": "Anas Abdulelah S Hadi", "5165": "Abdulaziz Ahmed Ali Al Yami", "6295": "Turki Obaidallah A Al Shaikh"}),
+    ("A", "JEDNRTHWLK", 3.418, {"2575": "Ahmed Mutlaq Ahmed Alomayri", "7071": "Anas Abdulelah S Hadi", "5165": "Abdulaziz Ahmed Ali Al Yami"}),
     ("B", "NAKHELMALL", 2.502, {"2873": "Fawaz Faisal O Almutairi"}),
     ("B", "WATANIYAHB", 1.786, {"6557": "Mayah Fawaz m Al Dhafeeri"}),
     ("B", "DMMMARINA", 1.384, {"5618": "Makkiyyah Hussain A Alhakeem"}),
