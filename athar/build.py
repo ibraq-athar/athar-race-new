@@ -161,6 +161,25 @@ def public_data(stores, daily, targets, asof, elapsed=None):
     return data
 
 
+def apply_final(pub, stores, rows):
+    """Replace the calculated winners with management's approved list (config.FINAL)."""
+    def person(code, num):                  # (display name, share of the branch) of an employee number
+        st = stores.get(code, {})
+        amt = {u[0]: u[1] for u in st.get("users", []) if EMP_RE.search(u[0].strip()) and num in re.findall(r"\d+", u[0])}
+        u = max(amt, key=amt.get, default=num)
+        return {"n": pretty(u), "sh": round(amt.get(u, 0) / st["sales"], 4) if st.get("sales") else 0}
+
+    by = {b["s"]: b for b in pub["branches"]}
+    for b in pub["branches"]:
+        b["aw"] = None
+    pub["staff"] = []
+    for prize, code, ach, nums in rows:
+        people = [person(code, n) for n in nums]
+        by[code].update(aw=prize, a=ach, top=[p["n"] for p in people])
+        if prize == "A":
+            pub["staff"] = people
+
+
 # ---------------------------------------------------------------- summary for the console / log
 def summary(stores, targets, asof, elapsed=None):
     d0 = datetime.date.fromisoformat(asof)
