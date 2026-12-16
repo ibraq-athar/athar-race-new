@@ -34,28 +34,28 @@ WITHDRAWN = {"2026-10": {"RYDANUDPRK"}}
 CLASSIC_WINNERS = {"2026-10"}
 
 # Management's approved winners list for a month: replaces the calculated winners, achievements and names.
-# (prize, branch, achievement, {employee number: full name}) — for the car (A) the whole team in prize order.
-# Full names are shown on the public page, as management asked (Dec 2026).
+# (prize, branch, achievement, {employee number: first, father and family name}) — for the car (A) the whole team in prize order.
+# These names are shown on the public page, as management asked (Dec 2026).
 FINAL = {"2026-11": [
-    ("A", "JEDNRTHWLK", 3.418, {"2575": "Ahmed Mutlaq Ahmed Alomayri", "7071": "Anas Abdulelah S Hadi", "5165": "Abdulaziz Ahmed Ali Al Yami"}),
-    ("B", "NAKHELMALL", 2.502, {"2873": "Fawaz Faisal O Almutairi"}),
-    ("B", "WATANIYAHB", 1.786, {"6557": "Mayah Fawaz m Al Dhafeeri"}),
-    ("B", "DMMMARINA", 1.384, {"5618": "Makkiyyah Hussain A Alhakeem"}),
-    ("B", "TOWNSQJED", 1.309, {"1610": "Sami Atiah Souab Alsuhaymi"}),
-    ("B", "KWT360MALL", 1.258, {"3318": "Mohamed Ahmed A Elsayed"}),
-    ("B", "KWTALDABOS", 1.215, {"2502": "Hassan Mohammed Ismail Awadalla"}),
-    ("B", "RYDTWIQDIS", 1.176, {"2543": "Ibrahim Abdullah O Alhadhariti"}),
-    ("B", "MAKDNACNTR", 1.138, {"3087": "Eman Fayez M AlQarni"}),
-    ("B", "ARARMALL", 1.126, {"5457": "Abdullah Muhaydi Radean Al Anazi"}),
-    ("C", "WADILABAN", 1.108, {"1656": "Ali Mohammed M Asiri"}),
-    ("C", "DEERFIELDS", 1.105, {"2056": "Mohamed Elsaywd Ahmed Abouelnaga"}),
-    ("C", "DEERFIELD2", 1.104, {"2781": "Eslam Mohamed Abdelmniem Elsalamony"}),
-    ("C", "HAMDANIIYA", 1.092, {"5734": "Abdulaziz Hussain M Alahmari"}),
-    ("C", "AZIZIARYD", 1.069, {"5008": "Khalid Ali Yahya Salami"}),
-    ("C", "JEDMUSADIA", 1.052, {"5636": "Mohammed Ahmed A Alghamdi"}),
-    ("C", "ARARMHMDIA", 1.018, {"7120": "Khaled Hamed K Alenezi"}),
-    ("C", "MEDIMAMBUK", 1.012, {"5513": "Yasir Ghanem M Al Johani"}),
-    ("C", "MAKADANPLZ", 1.001, {"5670": "Jana Muhassin H Allahyani"}),
+    ("A", "JEDNRTHWLK", 3.418, {"2575": "Ahmed Mutlaq Alomayri", "7071": "Anas Abdulelah Hadi", "5165": "Abdulaziz Ahmed AlYami"}),
+    ("B", "NAKHELMALL", 2.502, {"2873": "Fawaz Faisal Almutairi"}),
+    ("B", "WATANIYAHB", 1.786, {"6557": "Mayah Fawaz AlDhafeeri"}),
+    ("B", "DMMMARINA", 1.384, {"5618": "Makkiyyah Hussain Alhakeem"}),
+    ("B", "TOWNSQJED", 1.309, {"1610": "Sami Atiah Alsuhaymi"}),
+    ("B", "KWT360MALL", 1.258, {"3318": "Mohamed Ahmed Elsayed"}),
+    ("B", "KWTALDABOS", 1.215, {"2502": "Hassan Mohammed Awadalla"}),
+    ("B", "RYDTWIQDIS", 1.176, {"2543": "Ibrahim Abdullah Alhadhariti"}),
+    ("B", "MAKDNACNTR", 1.138, {"3087": "Eman Fayez AlQarni"}),
+    ("B", "ARARMALL", 1.126, {"5457": "Abdullah Muhaydi AlAnazi"}),
+    ("C", "WADILABAN", 1.108, {"1656": "Ali Mohammed Asiri"}),
+    ("C", "DEERFIELDS", 1.105, {"2056": "Mohamed Elsaywd Abouelnaga"}),
+    ("C", "DEERFIELD2", 1.104, {"2781": "Eslam Mohamed Elsalamony"}),
+    ("C", "HAMDANIIYA", 1.092, {"5734": "Abdulaziz Hussain Alahmari"}),
+    ("C", "AZIZIARYD", 1.069, {"5008": "Khalid Ali Salami"}),
+    ("C", "JEDMUSADIA", 1.052, {"5636": "Mohammed Ahmed Alghamdi"}),
+    ("C", "ARARMHMDIA", 1.018, {"7120": "Khaled Hamed Alenezi"}),
+    ("C", "MEDIMAMBUK", 1.012, {"5513": "Yasir Ghanem AlJohani"}),
+    ("C", "MAKADANPLZ", 1.001, {"5670": "Jana Muhassin Allahyani"}),
 ]}
 
 # Personal employee POS accounts look like "1238-Abdellah", "6253 -WAlotibi" or "Aalzhrani-6563".
