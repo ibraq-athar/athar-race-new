@@ -163,18 +163,18 @@ def public_data(stores, daily, targets, asof, elapsed=None):
 
 def apply_final(pub, stores, rows):
     """Replace the calculated winners with management's approved list (config.FINAL)."""
-    def person(code, num):                  # (display name, share of the branch) of an employee number
+    def person(code, num, name):            # approved full name + share of the branch, found by employee number
         st = stores.get(code, {})
         amt = {u[0]: u[1] for u in st.get("users", []) if EMP_RE.search(u[0].strip()) and num in re.findall(r"\d+", u[0])}
-        u = max(amt, key=amt.get, default=num)
-        return {"n": pretty(u), "sh": round(amt.get(u, 0) / st["sales"], 4) if st.get("sales") else 0}
+        u = max(amt, key=amt.get, default=None)
+        return {"n": name, "sh": round(amt.get(u, 0) / st["sales"], 4) if st.get("sales") else 0}
 
     by = {b["s"]: b for b in pub["branches"]}
     for b in pub["branches"]:
         b["aw"] = None
     pub["staff"] = []
-    for prize, code, ach, nums in rows:
-        people = [person(code, n) for n in nums]
+    for prize, code, ach, emps in rows:
+        people = [person(code, num, name) for num, name in emps.items()]
         by[code].update(aw=prize, a=ach, top=[p["n"] for p in people])
         if prize == "A":
             pub["staff"] = people
