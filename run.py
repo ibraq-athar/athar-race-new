@@ -31,9 +31,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 from athar.readers import read_pos, read_targets          # noqa: E402
 from athar.api import read_pos_api, gcc_today            # noqa: E402
-from athar.build import internal_data, public_data, summary  # noqa: E402
+from athar.build import internal_data, public_data, summary, apply_final  # noqa: E402
 from athar.render import render                          # noqa: E402
-from athar.config import WITHDRAWN                       # noqa: E402
+from athar.config import WITHDRAWN, CLASSIC_WINNERS, FINAL      # noqa: E402
 
 REFRESH_MINUTES = 5          # --every with no number: rebuild from Odoo every 5 minutes
 SERVE_PORT = 8000            # --serve with no number
@@ -278,10 +278,13 @@ def build_one(a, refresh, target, asof_in, page, extra, internal):
     for b in pub["branches"]:
         if b["s"] in WITHDRAWN.get(pub.get("month") or asof[:7], ()):
             b["aw"] = None
-    tpl = "winners.html" if pub.get("winners") else "public.html"
+    if (pub.get("month") or asof[:7]) in FINAL:
+        apply_final(pub, stores, FINAL[pub.get("month") or asof[:7]])
+    win_tpl = "winners.html" if (pub.get("month") or asof[:7]) in CLASSIC_WINNERS else "show.html"
+    tpl = win_tpl if pub.get("winners") else "public.html"
     render(os.path.join(ROOT, "templates", tpl), pub, os.path.join(a.out, page), refresh)
     if extra and extra["month"] < gcc_today().strftime("%Y-%m"):   # finished month: winners at YYYY-MM-winners.html too (check before results day)
-        render(os.path.join(ROOT, "templates", "winners.html"), pub, os.path.join(a.out, extra["month"] + "-winners.html"), refresh)
+        render(os.path.join(ROOT, "templates", win_tpl), pub, os.path.join(a.out, extra["month"] + "-winners.html"), refresh)
     json.dump(pub, open(os.path.join(a.out, "data", "public.json"), "w", encoding="utf-8"), ensure_ascii=False)
     if internal:
         inn = internal_data(stores, daily, targets, asof, elapsed)
