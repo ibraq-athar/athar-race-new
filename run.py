@@ -231,6 +231,8 @@ def build_months(a, refresh):
             build_one(a, refresh, os.path.join(a.targets, m + ".xlsx"), asof, m + ".html", extra,
                       not a.public_only and m == months[-1])
             built.append(m)
+        except OSError as e:                   # API down: never publish a site with a month missing
+            sys.exit(f"{m}: sales API failed, keeping the previous pages — {e}")
         except (Exception, SystemExit) as e:   # e.g. a new month before its first sale: keep the others
             print(f"{m}: not built — {e}", flush=True)
     if not built:
@@ -248,6 +250,8 @@ def build_one(a, refresh, target, asof_in, page, extra, internal):
         try:
             stores, daily = read_pos_api(asof_in)
         except Exception as e:
+            if a.targets and isinstance(e, OSError):
+                raise                                   # build_months stops, so the last good pages stay
             sys.exit(f"Sales API failed: {e}")
     else:
         stores, daily = read_pos(a.pos)
