@@ -23,7 +23,10 @@ Returns what readers.read_pos returns, so the rest of the build is unchanged.
 """
 import os
 import json
+import time
 import datetime
+import http.client
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -33,6 +36,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENV_FILE = os.path.join(ROOT, ".env")
 CACHE_DIR = os.path.join(ROOT, "data", "api_cache")
 TIMEOUT = 180
+RETRY_WAITS = (5, 15, 30)                            # seconds before trying a failed request again
 PAGE = 2000                                          # the API's largest page
 REFETCH_DAYS = 2                                     # today + yesterday are always downloaded again
 UTC_FMT = "%Y-%m-%d %H:%M:%S"
@@ -63,6 +67,21 @@ def gcc_offset(tz):
     raise ValueError(f"ODOO_TZ={tz} is not a GCC time zone ({', '.join(GCC_OFFSET)})")
 
 
+def _get_json(req):
+    """The API sometimes drops a connection: try again a few times before giving up (raises OSError)."""
+    for wait in (*RETRY_WAITS, None):
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if wait is None or (e.code < 500 and e.code != 429):      # e.g. a wrong token: no point in trying again
+                raise
+        except (OSError, http.client.HTTPException, json.JSONDecodeError) as e:
+            if wait is None:
+                raise OSError(f"{type(e).__name__}: {e}") from e
+        time.sleep(wait)
+
+
 def fetch_orders(url, token, utc_from, utc_to):
     """All orders with utc_from <= date_order <= utc_to (UTC datetimes), following the pages."""
     out, offset = [], 0
@@ -71,10 +90,9 @@ def fetch_orders(url, token, utc_from, utc_to):
                                     "limit": PAGE, "offset": offset})
         req = urllib.request.Request(f"{url}?{q}", headers={"Authorization": f"Bearer {token}",
                                                              "Accept": "application/json"})
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-            body = json.load(r)
+        body = _get_json(req)
         if not body.get("success", True) or not isinstance(body.get("data"), list):
-            raise ValueError(f"Sales API error: {body.get('message') or body.get('error') or str(body)[:200]}")
+            raise OSError(f"Sales API error: {body.get('message') or body.get('error') or str(body)[:200]}")
         rows = body["data"]
         out += rows
         meta = body.get("meta") or {}
